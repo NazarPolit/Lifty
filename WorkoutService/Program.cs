@@ -13,7 +13,7 @@ builder.Services.AddBusinessLayer();
 
 var app = builder.Build();
 
-
+app.UseMiddleware<WorkoutService.Middleware.GlobalExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
