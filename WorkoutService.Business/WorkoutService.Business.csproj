@@ -8,8 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Excercises\Commands\" />
-    <Folder Include="Features\Excercises\Queries\" />
+    <Compile Remove="Features\Excercises\**" />
+    <EmbeddedResource Remove="Features\Excercises\**" />
+    <None Remove="Features\Excercises\**" />
   </ItemGroup>
 
   <ItemGroup>
