@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # 1. Наша База Даних (SQL Server)
+  sqldata:
+    image: mcr.microsoft.com/mssql/server:2022-latest # Беремо офіційний образ від Microsoft
+    container_name: lifty-sql
+    environment:
+      - ACCEPT_EULA=Y # Погоджуємося з ліцензією
+      - SA_PASSWORD=LiftySuperSecret123! # Встановлюємо надійний пароль для адміна (SA)
+    ports:
+      - "1433:1433" # Прокидаємо порт 1433 з контейнера на твій комп'ютер, щоб Visual Studio бачила базу
+
+  # 2. Наш Брокер Повідомлень (RabbitMQ) для локальної розробки (в Azure замінимо на Service Bus)
+  rabbitmq:
+    image: rabbitmq:3-management # Образ із приставкою management має зручний веб-інтерфейс
+    container_name: lifty-rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=lifty_user # Логін
+      - RABBITMQ_DEFAULT_PASS=lifty_pass # Пароль
+    ports:
+      - "5672:5672"   # Головний порт, по якому наші мікросервіси будуть відправляти події
+      - "15672:15672" # Порт для красивої веб-панелі управління RabbitMQ
