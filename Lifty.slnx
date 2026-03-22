@@ -2,7 +2,10 @@
   <Folder Name="/Solution Items/">
     <File Path="docker-compose.yml" />
   </Folder>
-  <Folder Name="/src/">
+  <Folder Name="/src/" />
+  <Folder Name="/src/WorkoutService/">
+    <Project Path="WorkoutService.Business/WorkoutService.Business.csproj" Id="4395d34f-324d-4a98-a7fd-ad5bcbd5685f" />
+    <Project Path="WorkoutService.Data/WorkoutService.Data.csproj" Id="44b66a46-3d43-4873-a1b8-d99871c90c5c" />
     <Project Path="WorkoutService/WorkoutService.csproj" />
   </Folder>
 </Solution>
